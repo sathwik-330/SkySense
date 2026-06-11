@@ -32,22 +32,24 @@ export default function SearchBox({ updateInfo }) {
   };
 
   let handleChange = (event) => {
-    setCity(event.target.value);
-  };
+  setCity(event.target.value);
+  setError(false);
+};
   let handleSubmit = async (event) => {
-    try{
-      event.preventDefault();
+  event.preventDefault();
+
+  try {
     console.log(city);
-    setCity("");
+
     let newInfo = await getWeatherInfo();
     updateInfo(newInfo);
 
-    }catch(err){
-      setError(true)
-
-    }
-    
-  };
+    setError(false); // hide error after successful search
+    setCity("");
+  } catch (err) {
+    setError(true);
+  }
+};
   return (
     <div className="SearchBox">
       <form onSubmit={handleSubmit}>
